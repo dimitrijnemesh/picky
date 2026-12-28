@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.88",
+        "--headless",
+        "--isolated",
+        "--output-dir",
+        "${CLAUDE_PLUGIN_DATA}/browser",
+        "--output-max-size",
+        "50000000"
+      ]
+    }
+  }
+}

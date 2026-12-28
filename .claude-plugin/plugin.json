@@ -2,11 +2,15 @@
   "name": "three-strangers",
   "version": "0.1.0",
   "description": "Turn one sentence into a checked app: an interview, research, three drafts to choose from, a hidden exam the builder never sees, and three strangers who judge only the finished app.",
-  "author": { "name": "nnmsh_d" },
+  "author": {
+    "name": "nnmsh_d"
+  },
   "license": "MIT",
-  "keywords": ["app-builder", "testing", "usability", "subagents", "workflow"],
-  "dependencies": [
-    { "name": "frontend-design", "marketplace": "claude-plugins-official" },
-    { "name": "playwright", "marketplace": "claude-plugins-official" }
+  "keywords": [
+    "app-builder",
+    "testing",
+    "usability",
+    "subagents",
+    "workflow"
   ]
 }

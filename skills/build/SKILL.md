@@ -3,7 +3,7 @@ name: build
 description: Builds an app from one sentence and proves that it works, with an interview, research, three drafts, a hidden exam and three strangers who judge only the finished app.
 argument-hint: "[quick] what you want to build"
 disable-model-invocation: true
-allowed-tools: WebSearch WebFetch
+allowed-tools: WebSearch WebFetch mcp__plugin_three-strangers_playwright__*
 hooks:
   PreToolUse:
     - matcher: "Read|Grep|Glob|Bash|PowerShell|Edit|Write|NotebookEdit"

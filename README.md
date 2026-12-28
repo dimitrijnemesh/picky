@@ -11,7 +11,11 @@ A Claude Code plugin that turns one sentence into a checked app. It interviews y
 /plugin install three-strangers@three-strangers
 ```
 
-This also installs two plugins from Anthropic's official marketplace: `frontend-design` for the drafts and `playwright` for using the app in a browser. Playwright needs Node.js and Chrome.
+It brings its own browser, Microsoft's [Playwright MCP](https://github.com/microsoft/playwright-mcp), which needs Node.js and Chrome. For better-looking drafts, add Anthropic's design skill. The plugin uses it when it's there:
+
+```text
+/plugin install frontend-design@claude-plugins-official
+```
 
 ## Use
 
@@ -55,6 +59,7 @@ Copy `skills/build/strangers.md` to `three-strangers/strangers.md` in your proje
 
 - It writes to your project: the app itself and the folder `three-strangers/`.
 - While one of its commands is active, hooks run four small shell scripts from this repository. They block access to the hidden exam, encode it, and check that the tests are fresh. The hooks don't run commands from your project and don't use the network.
+- While a command is active, the agents may use the plugin's own browser without asking you each time. It starts empty, without your logins, and closes with the session.
 - It doesn't publish, push, pay or send anything.
 
 ## Limits

@@ -3,6 +3,7 @@ name: people
 description: Optional round with real people for an app built with /three-strangers:build. Writes the message to send, then turns the pasted answers into fixes and compares them with what the AI strangers found.
 argument-hint: "[paste the answers, or leave empty to get the message]"
 disable-model-invocation: true
+allowed-tools: mcp__plugin_three-strangers_playwright__*
 hooks:
   PreToolUse:
     - matcher: "Read|Grep|Glob|Bash|PowerShell|Edit|Write|NotebookEdit"

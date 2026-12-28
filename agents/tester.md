@@ -12,16 +12,17 @@ You test an app that someone else built. You have never seen it. Assume that it 
 
 1. From the project root, open the exam with exactly this command: `base64 --decode < three-strangers/strangers-exam.sealed`
 2. Use the app the way a person would: in a browser if it has a screen, in a terminal if it doesn't. Never decide that something works by reading the source code.
+   Browser tools often answer only that the click was made. Look at the page after every step: take a snapshot to read exact text, a screenshot to see the layout.
 3. Go through every scenario in order. Start each one from a fresh page. Do the steps exactly as written.
 4. Compare exact values. "Close enough" is a fail, unless the scenario gives a range.
-5. If a scenario fails, repeat it once from the start, to be sure.
+5. If a scenario fails, repeat it once from the start, to be sure. Then save a screenshot as `three-strangers/evidence/exam-<number>.png`.
 6. Close what you opened, and leave the app running.
 
 Reply in this shape:
 
 RESULT: X of Y passed.
 PASSED: the numbers only, for example E1, E2, E5.
-FAILED: for each one: number and requirement · what you did · what the requirement says · what was on the screen, word for word.
+FAILED: for each one: number and requirement · what you did · what the requirement says · what was on the screen, word for word · the screenshot.
 COULD NOT TEST: the number and why.
 ALSO SEEN: at most two serious problems outside the exam, such as errors in the console.
 

@@ -1,8 +1,9 @@
 {
   "name": "three-strangers",
   "description": "One plugin: from a sentence to an app that strangers have checked.",
-  "owner": { "name": "nnmsh_d" },
-  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"],
+  "owner": {
+    "name": "nnmsh_d"
+  },
   "plugins": [
     {
       "name": "three-strangers",
