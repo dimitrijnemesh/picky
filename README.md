@@ -2,7 +2,7 @@
 
 A Claude Code plugin for building small apps. You start with one sentence. Claude asks about the rest, researches the idea, and shows you well-known sites from the same field, so you can point at a look you like. Then it draws three versions of the main screen and builds the one you choose. Then agents that know nothing about the project test it. At the end you get a report: what works, what doesn't, and what nobody checked.
 
-> Version 0.2.0. Not measured against plain Claude yet. The numbers will be here, whichever way they go.
+> Version 0.3.0. Not measured against plain Claude yet. The numbers will be here, whichever way they go.
 
 ## Install
 
@@ -63,6 +63,7 @@ If a run stops, start the command again in the same folder. It continues where i
 8. **Three strangers.** A newcomer on a phone, a sceptic, and someone who breaks things. They see only the app. Each gives at most three remarks, with evidence and without scores.
 9. **Fixes.** At most three rounds, and only for problems that can be reproduced.
 10. **Report.** What is proven, what is open, and what nobody checked.
+11. **Your turn.** Say what you would change. Claude changes only that, shows before and after, and keeps every version. If the previous one was better, say so and it's back.
 
 ### Optional: three real people
 
@@ -71,6 +72,10 @@ If a run stops, start the command again in the same folder. It continues where i
 ```
 
 This writes a message for you to send to three people, and shows the same version of the app to three new AI strangers. Paste the answers, and you get fixes and a comparison: what only AI found, what only people found, and what both found. The plugin never contacts anyone itself.
+
+## Where the rules come from
+
+The author built a product with Claude Code for almost three months and kept typing the same corrections: the picture is cut off, the text is too thin, make it like on that site, bring the previous version back. This plugin is those corrections, turned into steps. The list is in [eye.md](skills/build/eye.md).
 
 ## Your own strangers
 

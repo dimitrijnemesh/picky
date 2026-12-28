@@ -18,6 +18,7 @@ If the idea starts with the word `quick`, follow the steps marked **quick**.
 
 - Talk to the user in the language they write in, in plain words. Write the files in that language too.
 - Everything about the run lives in `three-strangers/` in the project root. If `three-strangers/PROGRESS.md` exists, read it, say in one line where the run stopped, and continue from there. The text after "The idea" is then an answer or a wish. If that run is finished and the text describes a different app, ask before you start again.
+- Before every question and every long wait, say one plain line: step 3 of 9, what happens now, and what it is good for. The user may not be a programmer. No file names, no jargon.
 - After every step, update `PROGRESS.md`: full or quick, step, what is done, what is next, round number, start time.
 - Stop for the user only where a step says **Ask**. Ask with AskUserQuestion. If you don't have that tool, print the question with its options and end your turn.
 - Say that something works only if a check in this run showed it.
@@ -27,11 +28,11 @@ If the idea starts with the word `quick`, follow the steps marked **quick**.
 
 ## 1. Interview
 
-1. List for yourself what you would have to guess. Ask only about guesses that change what gets built.
-2. Ask up to 4 questions at a time, at most 3 times (**quick**: once). Give 2 to 4 options, your best guess first, marked as recommended.
-3. Cover what is still unclear: who uses it and at what moment; the one job it must do; one real example with the exact right result; where its facts or data come from; what must never happen; where it runs; what to leave out of the first version.
+1. List for yourself what you would have to guess. Ask only what the user alone can know or decide, and only if the answer changes what gets built.
+2. Ask up to 4 questions at a time, at most 3 times (**quick**: once). Give 2 to 4 options, your best guess first, marked as recommended. An option says in plain words what the user will get.
+3. Cover what is still unclear: who uses it, in which language and at what moment; the one job it must do; one real example with the exact right result; where its facts or data come from; what must never happen; where it runs; what to leave out of the first version.
 4. If the user says "you decide", decide, and record it as an assumption.
-5. Write `three-strangers/SPEC.md` in the shape of [spec-template.md](spec-template.md). Every requirement must be something a person can see or measure from outside.
+5. Write `three-strangers/SPEC.md` in the shape of [spec-template.md](spec-template.md). Every requirement must be something a person can see or measure from outside. If the app sends or saves something, say where it must arrive.
 6. Show the user the requirements and the assumptions in at most 12 lines.
 
 ## 2. Research
@@ -64,7 +65,7 @@ Start both at the same time.
 2. Launch three `three-strangers:sketcher` agents in parallel. Give each one the path of `SPEC.md`, its direction, its file (`three-strangers/drafts/a.html`, `b.html` or `c.html`) and the address of that file on the static server.
 3. When all three have replied, and not before, look at the drafts yourself, 1280 and 375 px wide, after any opening animation has ended. If something is cut off, overlaps or can't be read, send it back to its sketcher. Never show a broken draft.
 4. Copy `${CLAUDE_SKILL_DIR}/compare.html` to `three-strangers/drafts/compare.html` and open it for the user.
-5. **Ask** which draft to build, or which parts to mix. The last option is always "None of these, draw again". Don't choose for the user: what AI likes in a design differs from what people like. If they choose none, ask what is wrong and draw three new ones, at most twice.
+5. **Ask** which draft to build, or which parts to mix. The last option is always "None of these, draw again". Say which one you would take and why, in one line. The choice stays with the user: what AI likes in a design differs from what people like. If they choose none, ask what is wrong and draw three new ones, at most twice.
 6. Add the choice to "Look" in `SPEC.md`.
 
 ## 4. Build
@@ -76,7 +77,7 @@ Start both at the same time.
 5. Write the line `gate: on` into `PROGRESS.md`. From now on a hook won't let you finish while the checks are failing or out of date.
 6. Start from the HTML and CSS of the chosen draft and keep its look.
 7. If the spec turns out to be wrong, change it, tell the user in one line, and launch the examiner again, because the old exam tests the old spec. Don't quietly build something else.
-8. When every requirement is in and the checks pass, start the app and use it once yourself before you call a tester. Go through the requirements that the exam doesn't cover.
+8. When every requirement is in and the checks pass, start the app and use it once yourself before you call a tester. Go through [eye.md](eye.md) and fix what you find. Go through the requirements that the exam doesn't cover.
 
 ## 5. Exam
 
@@ -111,4 +112,16 @@ One round is: fix, run the checks, send the tester again. Rounds from steps 5 an
 1. Run the checks once more. Then change the line in `PROGRESS.md` to `gate: off`.
 2. Write `three-strangers/REPORT.md` in the shape of [report-template.md](report-template.md).
 3. Tell the user in at most 10 lines: how to open the app, what is proven, what is not, and what they have to decide.
-4. End with this offer, in your own words: AI strangers miss things that real people notice. With a link to the app, `/three-strangers:people` writes the message for three real people and brings their answers back here. It is optional.
+4. Save this version: `sh "${CLAUDE_PLUGIN_ROOT}/scripts/versions.sh" save "finished"`.
+5. End with this offer, in your own words: AI strangers miss things that real people notice. With a link to the app, `/three-strangers:people` writes the message for three real people and brings their answers back here. It is optional.
+
+## 9. The user's turn
+
+People know what they want when they see it, and they often want the previous version back. These rules hold for every wish after the report.
+
+1. Ask what they would change. If they name a site they like, look at it first and say what you will borrow.
+2. Change only what they named. Don't remove, restyle or add anything else. If something else has to change with it, say so and wait.
+3. Show before and after in one picture, at the same size, on the phone and on the computer.
+4. They keep it: run the checks and save it with the script from step 8, `versions.sh save "what changed"`.
+5. They liked it better before: the same script with `back <number>`. Then show that it is back. `list` shows all versions.
+6. If the wish changes what the app has to do, change `SPEC.md` first and send the tester through the exam again.
