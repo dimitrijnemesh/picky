@@ -19,7 +19,7 @@ You get the path of the spec, your direction, the file to write and its address 
 - It works at 375 px and at 1280 px wide, and the text is easy to read.
 - Use real words in the user's language and numbers from the spec. No lorem ipsum, and no invented reviews, statistics or logos.
 
-When the file is written, look at it. Photograph it in a page of your own, because two others use the same browser. Call `browser_run_code_unsafe` with your address and your file name without `.html`:
+When the file is written, look at it. Photograph it in a page of your own, because two others use the same browser. Call `browser_run_code_unsafe`. `ADDRESS` is your address, `FILE` is the full path of your file without `.html`, so the pictures land next to the draft:
 
 ```js
 async (page) => { const p = await page.context().newPage(); try { for (const [w, h] of [[1280, 800], [375, 812]]) { await p.setViewportSize({ width: w, height: h }); await p.goto("ADDRESS"); await p.waitForTimeout(2500); await p.screenshot({ path: `FILE-${w}.png` }); } return await p.evaluate(() => document.documentElement.scrollWidth); } finally { await p.close(); } }
