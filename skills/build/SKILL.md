@@ -18,6 +18,7 @@ If the idea starts with the word `quick`, follow the steps marked **quick**.
 
 - Talk to the user in the language they write in, in plain words. Write the files in that language too.
 - Everything about the run lives in `three-strangers/` in the project root. If `three-strangers/PROGRESS.md` exists, read it, say in one line where the run stopped, and continue from there. The text after "The idea" is then an answer or a wish. If that run is finished and the text describes a different app, ask before you start again.
+- If this folder already holds a project and the idea is about that project, say that `/three-strangers:improve` fits better, and ask which one they want.
 - Before every question and every long wait, say one plain line: step 3 of 9, what happens now, and what it is good for. The user may not be a programmer. No file names, no jargon.
 - After every step, update `PROGRESS.md`: full or quick, step, what is done, what is next, round number, start time.
 - Stop for the user only where a step says **Ask**. Ask with AskUserQuestion. If you don't have that tool, print the question with its options and end your turn.

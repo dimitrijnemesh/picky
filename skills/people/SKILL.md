@@ -12,7 +12,7 @@ AI strangers miss things. Real people click in other places and stop for other r
 
 What the user pasted: $ARGUMENTS
 
-Talk to the user in the language they write in. Read `three-strangers/SPEC.md` and `three-strangers/REPORT.md` first. If they don't exist, say that this command needs an app built with `/three-strangers:build`, and stop.
+Talk to the user in the language they write in. Read `three-strangers/SPEC.md` and `three-strangers/REPORT.md` first. If they don't exist, say that this command needs an app that went through `/three-strangers:build` or `/three-strangers:improve`, and stop.
 
 If there are no answers above, do part A. If there are answers, do part B.
 

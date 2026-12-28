@@ -1,7 +1,7 @@
 {
   "name": "three-strangers",
   "version": "0.3.0",
-  "description": "Builds a small app from one sentence: an interview, research, looks from real sites to point at, three drafts to choose from, a hidden exam the builder never sees, and three strangers who judge only the finished app.",
+  "description": "Builds a small app from one sentence, or improves the one you already have: an interview, research, looks from real sites to point at, three drafts to choose from, a hidden exam the builder never sees, and three strangers who judge only the finished app.",
   "author": {
     "name": "nnmsh_d"
   },

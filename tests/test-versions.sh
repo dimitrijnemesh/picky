@@ -20,4 +20,11 @@ ok "can return to the version you left" '$s "$v" back 2 >/dev/null && [ "$(cat a
 ok "refuses an unknown version" '! $s "$v" back 99 2>/dev/null'
 ok "refuses a version that isn't a number" '! $s "$v" back ../1 2>/dev/null'
 ok "an unknown version changes nothing" '[ "$(cat app.js)" = two ] && [ "$($s "$v" list | wc -l | tr -d " ")" = 3 ]'
-rm -rf "$t"; echo "$pass passed, $fail failed"; [ "$fail" = 0 ]
+mkdir "$t/g"; cd "$t/g"; git init -q .; mkdir three-strangers; echo big > big.bin; echo big.bin > .gitignore; echo one > a.js; git add -A; echo S=1 > .env
+ok "git project: saves" '$s "$v" save start >/dev/null'
+ok "git project: ignored files and secrets stay out" '! tar -tzf three-strangers/versions/1.tgz | grep -qE "big.bin|\.env"'
+echo two > a.js; echo n > new.js
+ok "git project: goes back" '$s "$v" back 1 >/dev/null && [ "$(cat a.js)" = one ] && [ ! -e new.js ] && [ -f big.bin ] && [ -f .env ]'
+ok "git project: a deleted tracked file comes back" 'rm a.js; $s "$v" back 1 >/dev/null && [ "$(cat a.js)" = one ]'
+ok "git project: the index is untouched" '[ -z "$(git diff --name-only)" ]'
+cd /; rm -rf "$t"; echo "$pass passed, $fail failed"; [ "$fail" = 0 ]

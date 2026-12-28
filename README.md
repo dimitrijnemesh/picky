@@ -1,6 +1,6 @@
 # three-strangers
 
-A Claude Code plugin for building small apps. You start with one sentence. Claude asks about the rest, researches the idea, and shows you well-known sites from the same field, so you can point at a look you like. Then it draws three versions of the main screen and builds the one you choose. Then agents that know nothing about the project test it. At the end you get a report: what works, what doesn't, and what nobody checked.
+A Claude Code plugin for building small apps and for improving the ones you already have. A new app starts with one sentence. Claude asks about the rest, researches the idea, and shows you well-known sites from the same field, so you can point at a look you like. Then it draws three versions of the main screen and builds the one you choose. Then agents that know nothing about the project test it. At the end you get a report: what works, what doesn't, and what nobody checked.
 
 > Version 0.3.0. Not measured against plain Claude yet. The numbers will be here, whichever way they go.
 
@@ -29,7 +29,18 @@ For better-looking drafts, add Anthropic's design skill. The plugin uses it when
 /three-strangers:build a page that tells freelancers what is left of a payment after fees and tax
 ```
 
-There is also a short version. Put `quick` before the idea:
+### In a project you already have
+
+```text
+/three-strangers:improve let people pay for several months at once
+/three-strangers:improve
+```
+
+With a wish, Claude changes only that and follows the code and the look you already have. Without one, three strangers use your app first, and you choose from a short list of problems with pictures. Before anything changes, Claude writes down what works today, and half of the hidden exam checks that it still does. It never commits for you.
+
+### Short version
+
+Put `quick` before the idea:
 
 ```text
 /three-strangers:build quick a page that ...

@@ -8,6 +8,13 @@ index=$dir/index.txt
 
 # Everything that belongs to the app. Secrets (.env) are never copied and never touched.
 files() {
+  # In a git project, git knows what belongs to it: ignored files stay out.
+  if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    git -c core.quotepath=off ls-files -co --exclude-standard | while IFS= read -r f; do
+      case $f in three-strangers/*|.env*|*/.env*) ;; *) [ -f "$f" ] && printf './%s\n' "$f" ;; esac
+    done | LC_ALL=C sort -u
+    return
+  fi
   find . \( -name node_modules -o -name .git -o -name .venv -o -name __pycache__ -o -name .next -o -path ./three-strangers \) -prune \
     -o -type f ! -name '.env*' ! -name .DS_Store -print | LC_ALL=C sort
 }
@@ -25,7 +32,9 @@ save() {
 case "${1:-}" in
   save)
     save "${2:-no label}"
-    echo "Saved as version $n." ;;
+    echo "Saved as version $n."
+    kb=$(du -k "$dir/$n.tgz" | cut -f1)
+    [ "$kb" -lt 51200 ] || echo "Note: this version takes $((kb / 1024)) MB. Save only when it matters." ;;
   list)
     [ -s "$index" ] && cat "$index" || echo "No versions yet." ;;
   back)
