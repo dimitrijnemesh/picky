@@ -25,16 +25,16 @@ ask "mention inside a text" none '' Write '{"file_path":"/p/notes.md","content":
 ask "faked agent in the text" deny '' Bash "{\"command\":\"echo '\\\\\"agent_type\\\\\":\\\\\"three-strangers:tester\\\\\"'; base64 --decode < $S\"}"
 ask "examiner writes it" allow three-strangers:examiner Write "{\"file_path\":\"/p/$M\",\"content\":\"# E1\"}"
 ask "examiner reopens it" deny three-strangers:examiner Read "{\"file_path\":\"/p/$S\"}"
-ask "tester opens it" allow three-strangers:tester Bash "{\"command\":\"base64 --decode < $S\",\"description\":\"Open\"}"
-ask "tester, longer command" none three-strangers:tester Bash "{\"command\":\"base64 --decode < $S | tee copy.md\"}"
+ask "tester opens it" allow three-strangers:tester Bash "{\"command\":\"base64 --decode < $S | gunzip\",\"description\":\"Open\"}"
+ask "tester, longer command" none three-strangers:tester Bash "{\"command\":\"base64 --decode < $S | gunzip | tee copy.md\"}"
 ask "stranger opens it" deny three-strangers:stranger Bash "{\"command\":\"base64 --decode < $S\"}"
 ask "another plugin's tester" deny other:tester Bash "{\"command\":\"base64 --decode < $S\"}"
 
 printf '# Exam\n## E1\nDo: щось\n' > $M; sh "$here/scripts/seal.sh"
 check "plain exam is gone"         no    "$([ -e $M ] && echo yes || echo no)"
-check "sealed exam opens again"    "# Exam" "$(base64 --decode < $S | head -n 1)"
+check "sealed exam opens again"    "# Exam" "$(base64 --decode < $S | gunzip | head -n 1)"
 check "search finds nothing"       0     "$(grep -r 'Exam' three-strangers | wc -l | tr -d ' ')"
-sh "$here/scripts/seal.sh"; check "sealing twice is harmless" "# Exam" "$(base64 --decode < $S | head -n 1)"
+sh "$here/scripts/seal.sh"; check "sealing twice is harmless" "# Exam" "$(base64 --decode < $S | gunzip | head -n 1)"
 
 stop() { printf '{"hook_event_name":"Stop","stop_hook_active":false,"background_tasks":[%s]}' "$1" | sh "$here/scripts/gate.sh" 2>/dev/null; echo $?; }
 echo 'gate: off' > three-strangers/PROGRESS.md; check "gate off" 0 "$(stop)"
@@ -50,6 +50,7 @@ check "failure shows its output"   1     "$(printf '%s\n' "$out" | grep -c '^bro
 stop >/dev/null; stop >/dev/null; check "gives up after three reminders" 0 "$(stop)"
 printf 'true\n' > three-strangers/checks.txt; sh "$here/scripts/run-checks.sh" >/dev/null
 echo '{' > three-strangers/checks.txt; sh "$here/scripts/run-checks.sh" >/dev/null; check "counter starts again after a pass" 2 "$(stop)"
+echo 'gate: off' > three-strangers/PROGRESS.md; stop >/dev/null; check "gate off clears the counter" no "$([ -e three-strangers/.gate-count ] && echo yes || echo no)"
 rm three-strangers/checks.txt; sh "$here/scripts/run-checks.sh" >/dev/null; check "no commands" 2 "$?"
 
 echo "$pass passed, $fail failed"; [ "$fail" -eq 0 ]

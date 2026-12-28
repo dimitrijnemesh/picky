@@ -6,7 +6,10 @@
 root=${CLAUDE_PROJECT_DIR:-.}
 dir=$root/three-strangers
 
-grep -q '^gate: on' "$dir/PROGRESS.md" 2>/dev/null || exit 0
+if ! grep -q '^gate: on' "$dir/PROGRESS.md" 2>/dev/null; then
+  rm -f "$dir/.gate-count"
+  exit 0
+fi
 
 # Waiting for a subagent is not finishing.
 input=$(cat)
@@ -31,5 +34,5 @@ fi
 [ -n "$why" ] || exit 0
 
 echo $((count + 1)) > "$dir/.gate-count"
-echo "$why Run run-checks.sh from the three-strangers plugin and fix what fails. If something can't be fixed, or you are waiting for the user, write that into PROGRESS.md and set gate: off." >&2
+echo "$why Run run-checks.sh from the three-strangers plugin and fix what fails. If something can't be fixed, or you are waiting for the user, write that into PROGRESS.md and set gate: off, and back to on when you continue." >&2
 exit 2

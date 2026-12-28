@@ -1,27 +1,9 @@
 ---
 name: build
-description: Builds an app from one sentence and proves that it works, with an interview, research, three drafts, a hidden exam and three strangers who judge only the finished app.
+description: Builds a small app from one sentence, with an interview, research, three drafts, a hidden exam and three strangers who judge only the finished app.
 argument-hint: "[quick] what you want to build"
 disable-model-invocation: true
 allowed-tools: WebSearch WebFetch mcp__plugin_three-strangers_playwright__*
-hooks:
-  PreToolUse:
-    - matcher: "Read|Grep|Glob|Bash|PowerShell|Edit|Write|NotebookEdit"
-      hooks:
-        - type: command
-          command: sh "${CLAUDE_PLUGIN_ROOT}/scripts/guard.sh"
-          timeout: 10
-  PostToolUse:
-    - matcher: "Write"
-      hooks:
-        - type: command
-          command: sh "${CLAUDE_PLUGIN_ROOT}/scripts/seal.sh"
-          timeout: 10
-  Stop:
-    - hooks:
-        - type: command
-          command: sh "${CLAUDE_PLUGIN_ROOT}/scripts/gate.sh"
-          timeout: 20
 ---
 
 # Three strangers: build
@@ -35,8 +17,8 @@ If the idea starts with the word `quick`, follow the steps marked **quick**.
 ## Rules for the whole run
 
 - Talk to the user in the language they write in, in plain words. Write the files in that language too.
-- Everything about the run lives in `three-strangers/` in the project root. If `three-strangers/PROGRESS.md` exists, read it, say in one line where the run stopped, and continue from there.
-- After every step, update `PROGRESS.md`: step, what is done, what is next, round number, start time.
+- Everything about the run lives in `three-strangers/` in the project root. If `three-strangers/PROGRESS.md` exists, read it, say in one line where the run stopped, and continue from there. The text after "The idea" is then an answer or a wish. If that run is finished and the text describes a different app, ask before you start again.
+- After every step, update `PROGRESS.md`: full or quick, step, what is done, what is next, round number, start time.
 - Stop for the user only where a step says **Ask**. Ask with AskUserQuestion. If you don't have that tool, print the question with its options and end your turn.
 - Say that something works only if a check in this run showed it.
 - Don't publish, deploy, push, pay or message anyone. Offer it, and let the user do it.
@@ -69,7 +51,7 @@ If the idea starts with the word `quick`, follow the steps marked **quick**.
 
 Start both at the same time.
 
-**Exam.** Launch `three-strangers:examiner`. Give it the paths of `SPEC.md` and `RESEARCH.md` and the number of scenarios: 10 (**quick**: 5). You get back only a count and a list of requirements. When it finishes, run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/seal.sh"` once, in case the hook didn't. If the examiner names requirements that are too vague to test, make those lines precise in `SPEC.md`.
+**Exam.** Launch `three-strangers:examiner`. Give it the paths of `SPEC.md` and `RESEARCH.md` and the number of scenarios: 10 (**quick**: 5). You get back only a count and a list of requirements. When it finishes, run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/seal.sh"` once, in case the hook didn't. If the examiner names requirements that are too vague to test, make those lines precise in `SPEC.md` and launch it once more. It replaces the exam. Write the requirements that the exam doesn't cover into `PROGRESS.md`. You check those yourself in step 4.
 
 **Drafts.** Skip them if the app has no screen (**quick**: skip).
 1. Choose three directions that fit this app and its users. They must differ in layout and in feeling, not only in colour.
@@ -86,8 +68,8 @@ Start both at the same time.
 4. Put the commands that prove the code works into `three-strangers/checks.txt`, one per line: tests, type check, build. Run them with `sh "${CLAUDE_PLUGIN_ROOT}/scripts/run-checks.sh"`.
 5. Write the line `gate: on` into `PROGRESS.md`. From now on a hook won't let you finish while the checks are failing or out of date.
 6. Start from the HTML and CSS of the chosen draft and keep its look.
-7. If the spec turns out to be wrong, change the spec and tell the user in one line. Don't quietly build something else.
-8. When every requirement is in and the checks pass, start the app and use it once yourself before you call a tester.
+7. If the spec turns out to be wrong, change it, tell the user in one line, and launch the examiner again, because the old exam tests the old spec. Don't quietly build something else.
+8. When every requirement is in and the checks pass, start the app and use it once yourself before you call a tester. Go through the requirements that the exam doesn't cover.
 
 ## 5. Exam
 
@@ -99,8 +81,9 @@ Write the first result into `PROGRESS.md` before you fix anything. Then fix as d
 
 1. Take the three briefs from `three-strangers/strangers.md` if the project has that file, otherwise from [strangers.md](strangers.md).
 2. Launch one `three-strangers:stranger` agent per brief. Give it only the address, one sentence that a visitor would read about the app, and its brief. No spec, no code, no remarks from the others.
-3. If your browser tools share one page, as Playwright's do, run the strangers one after another. If each call takes a tab id, run them in parallel, each in its own tab.
+3. If your browser tools share one page, as Playwright's do, launch the next stranger only when the report of the previous one is in. If each call takes a tab id, run them in parallel, each in its own tab.
 4. **quick**: use only the first brief.
+5. Write the remarks into `PROGRESS.md` before you fix anything.
 
 If there is no browser tool and the app has a screen, skip steps 5 and 6, and say in the report that nobody has used the app.
 
@@ -118,7 +101,7 @@ One round is: fix, run the checks, send the tester again. Rounds from steps 5 an
 
 ## 8. Report
 
-1. Change the line in `PROGRESS.md` to `gate: off`.
+1. Run the checks once more. Then change the line in `PROGRESS.md` to `gate: off`.
 2. Write `three-strangers/REPORT.md` in the shape of [report-template.md](report-template.md).
 3. Tell the user in at most 10 lines: how to open the app, what is proven, what is not, and what they have to decide.
 4. End with this offer, in your own words: AI strangers miss things that real people notice. With a link to the app, `/three-strangers:people` writes the message for three real people and brings their answers back here. It is optional.

@@ -8,7 +8,7 @@
     {
       "name": "three-strangers",
       "source": "./",
-      "description": "Turn one sentence into a checked app: an interview, research, three drafts to choose from, a hidden exam the builder never sees, and three strangers who judge only the finished app."
+      "description": "Builds a small app from one sentence: an interview, research, three drafts to choose from, a hidden exam the builder never sees, and three strangers who judge only the finished app."
     }
   ]
 }

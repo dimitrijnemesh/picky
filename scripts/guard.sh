@@ -36,7 +36,7 @@ case $agent in
   three-strangers:tester)
     if [ "$tool" = Bash ]; then
       case $(field command) in
-        "base64 --decode < three-strangers/strangers-exam.sealed")
+        "base64 --decode < three-strangers/strangers-exam.sealed | gunzip")
           decide allow "The tester opens the exam." ;;
       esac
     fi
