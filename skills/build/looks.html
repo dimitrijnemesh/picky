@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looks to choose from</title>
+<style>
+  body { margin: 0; padding: 20px; font: 15px/1.4 system-ui, sans-serif; background: #dedede; color: #1a1a1a; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; }
+  figure { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; }
+  figcaption { padding: 10px 14px; }
+  b { font-size: 19px; margin-right: 8px; }
+  div { aspect-ratio: 16 / 10; overflow: hidden; display: flex; justify-content: center; gap: 8px; background: #f3f3f3; }
+  img { display: block; height: 100%; }
+  img:only-child { width: 100%; object-fit: cover; object-position: top; }
+</style>
+</head>
+<body>
+<main></main>
+<script>
+  // One line per site: name, what it is, its pictures (files next to this page, or up to four App Store links).
+  const looks = [
+    ["Name", "what it is", ["short-name.png"]],
+  ];
+  looks.forEach(([name, what, pictures], i) => {
+    const f = document.createElement("figure"), c = document.createElement("figcaption"), b = document.createElement("b"), d = document.createElement("div");
+    b.textContent = `${i + 1} · ${name}`;
+    c.append(b, what);
+    pictures.slice(0, 4).forEach((src) => { const img = new Image(); img.src = src; img.alt = name; d.append(img); });
+    f.append(c, d);
+    document.querySelector("main").append(f);
+  });
+</script>
+</body>
+</html>

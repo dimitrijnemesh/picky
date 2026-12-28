@@ -1,6 +1,6 @@
 ---
 name: build
-description: Builds a small app from one sentence, with an interview, research, three drafts, a hidden exam and three strangers who judge only the finished app.
+description: Builds a small app from one sentence, with an interview, research, looks from real sites to choose from, three drafts, a hidden exam and three strangers who judge only the finished app.
 argument-hint: "[quick] what you want to build"
 disable-model-invocation: true
 allowed-tools: WebSearch WebFetch mcp__plugin_three-strangers_playwright__*
@@ -42,10 +42,16 @@ If the idea starts with the word `quick`, follow the steps marked **quick**.
    - Alternatives: what people use for this today, what works well, what they complain about.
    - People and money: who needs it, how often, how similar products earn or why they are free.
    - Facts: the rules, rates, formulas or APIs this app has to get right, from primary sources, with dates.
+
+   If the app has a screen, launch `three-strangers:scout` at the same time. Give it the app in one line, the wider topic in a word or two (for a crypto bounty calculator: crypto, money), the users' country and language, the full path of `three-strangers/drafts/looks/`, and the template `${CLAUDE_SKILL_DIR}/looks.html`.
 2. Open the source yourself for every number the app will show or calculate with.
 3. Write `three-strangers/RESEARCH.md`: first the verdict (build as planned, change it, or don't build it), then at most 10 facts with links.
 4. Bring `SPEC.md` up to date and mark what changed.
-5. **Ask**: build as planned, build with the changes, or stop. Recommend one. Continue only after a yes.
+5. If there are looks, start a static file server in the background for `three-strangers/drafts/` only, and open `looks/looks.html` for the user. Never serve `three-strangers/` itself: the exam will be in there.
+6. **Ask**, in one go:
+   - Build as planned, build with the changes, or stop. Recommend one. Continue only after a yes.
+   - Which of the six sites look right to them. Several may be chosen, three per question, or a site of their own. Recommend none. If they like none, ask what bothers them and send the scout once more.
+7. Write into `SPEC.md` under "Look": the chosen sites, and what those have in common that a person can see. Light or dark, how full, how big the figures are, how many colours, corners, depth.
 
 ## 3. Exam and drafts
 
@@ -54,11 +60,12 @@ Start both at the same time.
 **Exam.** Launch `three-strangers:examiner`. Give it the paths of `SPEC.md` and `RESEARCH.md` and the number of scenarios: 10 (**quick**: 5). You get back only a count and a list of requirements. When it finishes, run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/seal.sh"` once, in case the hook didn't. If the examiner names requirements that are too vague to test, make those lines precise in `SPEC.md` and launch it once more. It replaces the exam. Write the requirements that the exam doesn't cover into `PROGRESS.md`. You check those yourself in step 4.
 
 **Drafts.** Skip them if the app has no screen (**quick**: skip).
-1. Choose three directions that fit this app and its users. They must differ in layout and in feeling, not only in colour.
-2. Launch three `three-strangers:sketcher` agents in parallel. Give each one the path of `SPEC.md`, its direction and its file: `three-strangers/drafts/a.html`, `b.html` or `c.html`.
-3. Copy `${CLAUDE_SKILL_DIR}/compare.html` to `three-strangers/drafts/compare.html` and offer to open it.
-4. **Ask** which draft to build, or which parts to mix. Don't choose for the user: what AI likes in a design differs from what people like.
-5. Write the choice into `SPEC.md` under "Look".
+1. Choose three directions inside the look the user chose. A is the closest to it. B has the same look and a different layout. C is the calmest version of it. The result should pass for a good product of this field. Don't invent a theme, such as a receipt, a poster or a terminal, unless the user asked for one. If nothing was chosen, make at least one direction calm and ordinary.
+2. Launch three `three-strangers:sketcher` agents in parallel. Give each one the path of `SPEC.md`, its direction, its file (`three-strangers/drafts/a.html`, `b.html` or `c.html`) and the address of that file on the static server.
+3. When all three have replied, and not before, look at the drafts yourself, 1280 and 375 px wide, after any opening animation has ended. If something is cut off, overlaps or can't be read, send it back to its sketcher. Never show a broken draft.
+4. Copy `${CLAUDE_SKILL_DIR}/compare.html` to `three-strangers/drafts/compare.html` and open it for the user.
+5. **Ask** which draft to build, or which parts to mix. The last option is always "None of these, draw again". Don't choose for the user: what AI likes in a design differs from what people like. If they choose none, ask what is wrong and draw three new ones, at most twice.
+6. Add the choice to "Look" in `SPEC.md`.
 
 ## 4. Build
 

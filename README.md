@@ -1,8 +1,8 @@
 # three-strangers
 
-A Claude Code plugin for building small apps. You start with one sentence. Claude asks about the rest, researches the idea, shows you three versions of the main screen, and builds the one you choose. Then agents that know nothing about the project test it. At the end you get a report: what works, what doesn't, and what nobody checked.
+A Claude Code plugin for building small apps. You start with one sentence. Claude asks about the rest, researches the idea, and shows you well-known sites from the same field, so you can point at a look you like. Then it draws three versions of the main screen and builds the one you choose. Then agents that know nothing about the project test it. At the end you get a report: what works, what doesn't, and what nobody checked.
 
-> Version 0.1.0. Not measured against plain Claude yet. The numbers will be here, whichever way they go.
+> Version 0.2.0. Not measured against plain Claude yet. The numbers will be here, whichever way they go.
 
 ## Install
 
@@ -39,10 +39,11 @@ There is also a short version. Put `quick` before the idea:
 |---|---|---|
 | Rounds of questions to you | up to 3 | 1 |
 | Research | 3 agents | no |
+| Looks from real sites | 6 | no |
 | Drafts to choose from | 3 | no |
 | Hidden exam | 10 scenarios | 5 scenarios |
 | Strangers | 3 | 1 |
-| Agents started | 11 or more | 3 or more |
+| Agents started | 12 or more | 3 or more |
 
 A full run takes a while and uses far more tokens than a single prompt. For a small change, plain Claude is the better tool.
 
@@ -54,13 +55,14 @@ If a run stops, start the command again in the same folder. It continues where i
 
 1. **Interview.** Claude asks what it would otherwise guess, and writes down what the app has to do.
 2. **Research.** Three agents look at alternatives, people and facts. You get a verdict, and nothing is built before your yes.
-3. **Hidden exam.** An examiner writes test scenarios from the same description. They are packed away, so the builder can't build to the test.
-4. **Three drafts.** Three agents draw the main screen in three directions. You choose.
-5. **Build.** One builder, not a team. If it wants to finish while its own tests fail, a script sends it back, at most three times in a row.
-6. **Exam.** A tester who has never seen the app runs the hidden scenarios.
-7. **Three strangers.** A newcomer on a phone, a sceptic, and someone who breaks things. They see only the app. Each gives at most three remarks, with evidence and without scores.
-8. **Fixes.** At most three rounds, and only for problems that can be reproduced.
-9. **Report.** What is proven, what is open, and what nobody checked.
+3. **Looks.** A scout photographs six well-known sites from your topic. You point at the ones you like. The drafts borrow their qualities, never their brand.
+4. **Hidden exam.** An examiner writes test scenarios from the same description. They are packed away, so the builder can't build to the test.
+5. **Three drafts.** Three agents draw the main screen in the look you pointed at, and check their own drawing in a browser. You choose one, or send them back.
+6. **Build.** One builder, not a team. If it wants to finish while its own tests fail, a script sends it back, at most three times in a row.
+7. **Exam.** A tester who has never seen the app runs the hidden scenarios.
+8. **Three strangers.** A newcomer on a phone, a sceptic, and someone who breaks things. They see only the app. Each gives at most three remarks, with evidence and without scores.
+9. **Fixes.** At most three rounds, and only for problems that can be reproduced.
+10. **Report.** What is proven, what is open, and what nobody checked.
 
 ### Optional: three real people
 

@@ -16,7 +16,7 @@ Exact input, exact result, and where the rule comes from.
 - N1. ...
 
 ## Look
-The chosen draft and what was mixed in. Written after the user chooses.
+The sites the user pointed at and what they have in common. Then the chosen draft and what was mixed in.
 
 ## Not in this version
 - ...
