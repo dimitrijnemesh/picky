@@ -66,7 +66,7 @@ Put `quick` before the idea:
 | Strangers | 3 | 1 |
 | Agents started | 12 or more | 3 or more |
 
-A full run uses far more time and tokens than a single prompt (see the table above). For a small change, plain Claude is the better tool.
+A full run uses far more time and tokens than a single prompt (see the table above). A quick run on a cups-to-grams page took 7 minutes and $1.08 with Claude Sonnet 5.6. For a small change, plain Claude is the better tool.
 
 Auto mode is the comfortable way to run it: Claude Code reviews each action itself instead of asking you every time. Press Shift+Tab until it says auto, or read [how it works](https://code.claude.com/docs/en/permission-modes) first.
 
