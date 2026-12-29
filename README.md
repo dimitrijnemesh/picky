@@ -2,7 +2,17 @@
 
 A Claude Code plugin for building small apps and for improving the ones you already have. A new app starts with one sentence. Claude asks about the rest, researches the idea, and shows you well-known sites from the same field, so you can point at a look you like. Then it draws three versions of the main screen and builds the one you choose. Then agents that know nothing about the project test it. At the end you get a report: what works, what doesn't, and what nobody checked.
 
-> Version 0.3.0. Not measured against plain Claude yet. The numbers will be here, whichever way they go.
+## Does it help?
+
+One sentence, "Make a page that shows how many hryvnias I really keep from a crypto bounty", three times, on Claude Opus 5.6. The 30 checks were written before any code. Two AI graders didn't know which page was which.
+
+| | Checks passed | Time | Cost at API prices |
+|---|---|---|---|
+| Just the sentence | 25 of 30 | 3 min | $0.69 |
+| The sentence and the answers to the plugin's questions | 29 of 30 | 9 min | $1.98 |
+| The plugin | 29 of 30 | 48 min | $8.32 |
+
+On these checks the whole gain came from the questions, and you can have that part without the plugin: ask Claude to ask you first. The rest of the plugin found and fixed six more problems that weren't on the list, in a page that had already passed its own tests. The strangers also named a mistake in the owner's own wishes. This is one task with one run each, so take it as a hint and not as proof.
 
 ## Install
 
@@ -13,7 +23,7 @@ Open Claude Code in a terminal and type these two lines, one after the other:
 /plugin install three-strangers@three-strangers
 ```
 
-It's free. It comes from this repository and not from an official store, so look through the files first. There are about twenty, all short.
+It's free. It comes from this repository and not from an official store, so look through the files first. There are about thirty, all short.
 
 You need Node.js and Google Chrome, because the agents use your app in a real browser ([Playwright MCP](https://github.com/microsoft/playwright-mcp) by Microsoft). Tested on macOS. Linux should work. Windows needs Git Bash, and nobody has tried it yet.
 
@@ -56,7 +66,7 @@ Put `quick` before the idea:
 | Strangers | 3 | 1 |
 | Agents started | 12 or more | 3 or more |
 
-A full run takes a while and uses far more tokens than a single prompt. For a small change, plain Claude is the better tool.
+A full run uses far more time and tokens than a single prompt (see the table above). For a small change, plain Claude is the better tool.
 
 Auto mode is the comfortable way to run it: Claude Code reviews each action itself instead of asking you every time. Press Shift+Tab until it says auto, or read [how it works](https://code.claude.com/docs/en/permission-modes) first.
 
@@ -86,7 +96,9 @@ This writes a message for you to send to three people, and shows the same versio
 
 ## Where the rules come from
 
-The author built a product with Claude Code for almost three months and kept typing the same corrections: the picture is cut off, the text is too thin, make it like on that site, bring the previous version back. This plugin is those corrections, turned into steps. The list is in [eye.md](skills/build/eye.md).
+The author built a product with Claude Code for 12 weeks and typed almost 1,200 messages. Read back, they were the same 12 corrections over and over: the picture is cut off, it changed what nobody asked for, bring the previous version back. This plugin is those corrections, turned into steps and checks. The ones about looks are in [eye.md](skills/build/eye.md).
+
+Your list is different. [This prompt](prompts/find-your-rules.md) finds it in your own chat history in a few minutes, and you don't need the plugin for it.
 
 ## Your own strangers
 
