@@ -12,7 +12,7 @@ One sentence, "Make a page that shows how many hryvnias I really keep from a cry
 | The sentence and the answers to the plugin's questions | 29 of 30 | 9 min | $1.98 |
 | The plugin | 29 of 30 | 48 min | $8.32 |
 
-On these checks the whole gain came from the questions, and you can have that part without the plugin: ask Claude to ask you first. The rest of the plugin found and fixed six more problems that weren't on the list, in a page that had already passed its own tests. The strangers also named a mistake in the owner's own wishes. This is one task with one run each, so take it as a hint and not as proof.
+On these checks the whole gain came from the questions, and you can have that part without the plugin: ask Claude to ask you first. The rest of the plugin found and fixed six more problems that weren't on the list, in a page that had already passed its own tests. The strangers also named a mistake in the owner's own wishes. The second and third rows also had a browser and Anthropic's design plugin; the first one had neither. This is one task with one run each, so take it as a hint and not as proof.
 
 ## Install
 
