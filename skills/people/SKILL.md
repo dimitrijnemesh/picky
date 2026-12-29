@@ -40,7 +40,7 @@ Start the app locally with the command from `REPORT.md`. Use that address yourse
    - matter of taste or new feature: a decision for the user;
    - can't reproduce: write it down and leave the code alone.
 4. Compare with `three-strangers/ai-remarks.md` and make three lists: only AI found it, only people found it, both found it. The same place and the same reason is one finding. If the file is missing, say so and skip the comparison.
-5. Write `gate: on` into `PROGRESS.md`. Fix the remarks from people, and the AI remarks that you can reproduce. This is one round, not a new project.
-6. Run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/run-checks.sh"`, then send `three-strangers:tester` through the exam again. Fix what the changes broke and run the checks once more. Then set `gate: off`.
+5. Save the app as it is now: `sh "${CLAUDE_PLUGIN_ROOT}/scripts/versions.sh" save "before the fixes from real people"`. Write `gate: on` into `PROGRESS.md`. Fix the remarks from people, and the AI remarks that you can reproduce. This is one round, not a new project.
+6. Run `sh "${CLAUDE_PLUGIN_ROOT}/scripts/run-checks.sh"`, then send `three-strangers:tester` through the exam again. Fix what the changes broke and run the checks once more. Then set `gate: off` and save again: `versions.sh save "after the fixes from real people"`.
 7. Add a section "Real people" to `REPORT.md`: how many people, the three lists, what was fixed, what is left for the user. Three people are an example, not a statistic. Say so.
-8. Tell the user in at most 8 lines what people saw that AI didn't, and what changed.
+8. Tell the user in at most 8 lines what people saw that AI didn't, and what changed. Say that the version before the fixes is saved and that "bring it back" is enough to return to it.

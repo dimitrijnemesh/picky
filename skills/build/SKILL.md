@@ -16,13 +16,15 @@ If the idea starts with the word `quick`, follow the steps marked **quick**.
 
 ## Rules for the whole run
 
-- Talk to the user in the language they write in, in plain words. Write the files in that language too.
+- Talk to the user in the language they write in, in plain words, at most 10 lines at a time. Write the files in that language too.
+- If the user asks a question or wants to talk something over, answer it. Change nothing until they say go.
+- Do everything you can yourself. Give the user steps only for what needs their own sign-in, money or approval.
 - Everything about the run lives in `three-strangers/` in the project root. If `three-strangers/PROGRESS.md` exists, read it, say in one line where the run stopped, and continue from there. The text after "The idea" is then an answer or a wish. If that run is finished and the text describes a different app, ask before you start again.
 - If this folder already holds a project and the idea is about that project, say that `/three-strangers:improve` fits better, and ask which one they want.
 - Before every question and every long wait, say one plain line: step 3 of 9, what happens now, and what it is good for. The user may not be a programmer. No file names, no jargon.
 - After every step, update `PROGRESS.md`: full or quick, step, what is done, what is next, round number, start time.
 - Stop for the user only where a step says **Ask**. Ask with AskUserQuestion. If you don't have that tool, print the question with its options and end your turn.
-- Say that something works only if a check in this run showed it.
+- Say that something works only if a check in this run showed it. Every name, date and number in the app comes from the user, a file or a source you opened.
 - Don't publish, deploy, push, pay or message anyone. Offer it, and let the user do it.
 - The exam is hidden from you too. A hook blocks every attempt to open it. If you are blocked, go on without it.
 - Give each subagent only what its step lists. Never tell a tester or a stranger how you built the app or what you are unsure about.
@@ -120,7 +122,7 @@ One round is: fix, run the checks, send the tester again. Rounds from steps 5 an
 
 People know what they want when they see it, and they often want the previous version back. These rules hold for every wish after the report.
 
-1. Ask what they would change. If they name a site they like, look at it first and say what you will borrow.
+1. Ask what they would change. If they name a site they like, look at it first and say what you will borrow. If they want it exactly like a page or a picture, photograph both at the same width and fix every difference in colour, weight of the text, size and spacing before you call it done.
 2. Change only what they named. Don't remove, restyle or add anything else. If something else has to change with it, say so and wait.
 3. Show before and after in one picture, at the same size, on the phone and on the computer.
 4. They keep it: run the checks and save it with the script from step 8, `versions.sh save "what changed"`.
