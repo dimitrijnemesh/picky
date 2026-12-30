@@ -20,6 +20,13 @@ ok "can return to the version you left" '$s "$v" back 2 >/dev/null && [ "$(cat a
 ok "refuses an unknown version" '! $s "$v" back 99 2>/dev/null'
 ok "refuses a version that isn't a number" '! $s "$v" back ../1 2>/dev/null'
 ok "an unknown version changes nothing" '[ "$(cat app.js)" = two ] && [ "$($s "$v" list | wc -l | tr -d " ")" = 3 ]'
+mkdir "$t/c"; cd "$t/c"; mkdir picky; echo one > a.js; echo two > "b c.js"; echo three > d.js
+ok "changed: asks for a version first" '! $s "$v" changed 2>/dev/null'
+$s "$v" save start >/dev/null; sleep 1
+ok "changed: says nothing when nothing changed" 'touch a.js; [ -z "$($s "$v" changed)" ]'
+echo TWO > "b c.js"; rm d.js; echo new > e.js; echo S=1 > .env
+ok "changed: lists new, changed and deleted files" '[ "$($s "$v" changed | sort | tr "\n" "|")" = "changed  ./b c.js|deleted  ./d.js|new      ./e.js|" ]'
+ok "changed: changes nothing itself" '[ "$($s "$v" list | wc -l | tr -d " ")" = 1 ] && [ ! -e picky/versions/now.files ]'
 mkdir "$t/g"; cd "$t/g"; git init -q .; mkdir picky; echo big > big.bin; echo big.bin > .gitignore; echo one > a.js; git add -A; echo S=1 > .env
 ok "git project: saves" '$s "$v" save start >/dev/null'
 ok "git project: ignored files and secrets stay out" '! tar -tzf picky/versions/1.tgz | grep -qE "big.bin|\.env"'

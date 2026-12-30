@@ -1,6 +1,6 @@
 #!/bin/sh
 # Keeps versions of the app, so "the previous one was better" costs one command.
-# Usage, from the project root: versions.sh save "label" | list | back <number>
+# Usage, from the project root: versions.sh save "label" | list | changed | back <number>
 set -eu
 dir=picky/versions
 index=$dir/index.txt
@@ -37,6 +37,17 @@ case "${1:-}" in
     [ "$kb" -lt 51200 ] || echo "Note: this version takes $((kb / 1024)) MB. Save only when it matters." ;;
   list)
     [ -s "$index" ] && cat "$index" || echo "No versions yet." ;;
+  changed)
+    n=$(($(wc -l < "$index" 2>/dev/null || echo 0)))
+    [ "$n" -gt 0 ] || { echo "No versions yet. Save one first." >&2; exit 1; }
+    files > "$dir/now.files"
+    LC_ALL=C comm -13 "$dir/$n.files" "$dir/now.files" | sed 's/^/new      /'
+    LC_ALL=C comm -23 "$dir/$n.files" "$dir/now.files" | sed 's/^/deleted  /'
+    LC_ALL=C comm -12 "$dir/$n.files" "$dir/now.files" | while IFS= read -r f; do
+      [ "$f" -ot "$dir/$n.tgz" ] && continue
+      tar -xzOf "$dir/$n.tgz" "$f" | cmp -s - "$f" || printf 'changed  %s\n' "$f"
+    done
+    rm -f "$dir/now.files" ;;
   back)
     old=${2:-}
     case $old in ''|*[!0-9]*) echo "Which version? See: versions.sh list" >&2; exit 1 ;; esac
@@ -47,5 +58,5 @@ case "${1:-}" in
     tar -xzf "$dir/$old.tgz"
     echo "Version $old is back. The one you left is version $n." ;;
   *)
-    echo 'Usage: versions.sh save "label" | list | back <number>' >&2; exit 1 ;;
+    echo 'Usage: versions.sh save "label" | list | changed | back <number>' >&2; exit 1 ;;
 esac
