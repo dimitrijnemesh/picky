@@ -12,7 +12,7 @@ Then open Claude Code in an empty folder, fill in the first two lines and paste:
 
 ```text
 Try my page like three different people: <address>
-They open it to <what people want from it>.
+They open it to <do what?>.
 
 Start a separate agent for each of them, one after another, because they share one browser. Tell it only the address, that sentence and its role. It may not read the code, and it may not buy, send or publish anything real.
 1. A newcomer on a phone. Reads little, leaves fast.
