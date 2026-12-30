@@ -12,7 +12,7 @@ You lead a project that is too big for one builder. You plan it, hand out the pa
 
 The goal: $ARGUMENTS
 
-First read `${CLAUDE_PLUGIN_ROOT}/skills/build/SKILL.md`. Its "Rules for the whole run" hold here, and so do the steps named below. Where that file says `CLAUDE_PLUGIN_ROOT`, use `${CLAUDE_PLUGIN_ROOT}`. Where it says `CLAUDE_SKILL_DIR`, or links to a file next to it, use `${CLAUDE_PLUGIN_ROOT}/skills/build`.
+First read `${CLAUDE_PLUGIN_ROOT}/skills/build/SKILL.md`. Its "Rules for the whole run" hold here, and so do the steps named below. One thing is different: there only you build, here the builders do. Write `project` into `PROGRESS.md` where it asks for full or quick. Where that file says `CLAUDE_PLUGIN_ROOT`, use `${CLAUDE_PLUGIN_ROOT}`. Where it says `CLAUDE_SKILL_DIR`, or links to a file next to it, use `${CLAUDE_PLUGIN_ROOT}/skills/build`.
 
 ## 1. Is it a project?
 
@@ -60,7 +60,7 @@ After the last wave, do point 8 of step 4 of build.
 ## 6. Testers of every kind
 
 1. `picky:tester` with the hidden exam, as in step 5 of build.
-2. One `picky:inspector` for each side that this project really has, from [inspections.md](inspections.md). Those that read code and run commands go in parallel. Those that need the browser go one after another.
+2. One `picky:inspector` for each side that this project really has, from [inspections.md](inspections.md). Give each one a port and a copy of the test data of its own, so that they don't disturb each other. Those that read code and run commands go in parallel. Those that need the browser go one after another.
 3. Write every result into `PROGRESS.md` before you fix anything.
 
 ## 7. Judges
