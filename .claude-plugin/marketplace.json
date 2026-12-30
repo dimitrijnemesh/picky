@@ -8,7 +8,7 @@
     {
       "name": "picky",
       "source": "./",
-      "description": "As picky about your app as you are. Builds a small app from one sentence, or works on the one you already have, and sends in three AI users who have never seen the code."
+      "description": "As picky about your app as you are. Builds an app from one sentence, splits a big project between several builders, or works on what you already have, and sends in AI users and judges with different points of view."
     }
   ]
 }

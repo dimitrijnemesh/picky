@@ -26,7 +26,8 @@ $s "$v" save start >/dev/null; sleep 1
 ok "changed: says nothing when nothing changed" 'touch a.js; [ -z "$($s "$v" changed)" ]'
 echo TWO > "b c.js"; rm d.js; echo new > e.js; echo S=1 > .env
 ok "changed: lists new, changed and deleted files" '[ "$($s "$v" changed | sort | tr "\n" "|")" = "changed  ./b c.js|deleted  ./d.js|new      ./e.js|" ]'
-ok "changed: changes nothing itself" '[ "$($s "$v" list | wc -l | tr -d " ")" = 1 ] && [ ! -e picky/versions/now.files ]'
+ok "changed: notices a change under an old date" 'echo ONE > a.js; touch -t 202001010000 a.js; $s "$v" changed | grep -qx "changed  ./a.js"'
+ok "changed: changes nothing itself" '[ "$($s "$v" list | wc -l | tr -d " ")" = 1 ] && [ "$(ls picky/versions | tr "\n" " ")" = "1.files 1.tgz index.txt " ]'
 mkdir "$t/g"; cd "$t/g"; git init -q .; mkdir picky; echo big > big.bin; echo big.bin > .gitignore; echo one > a.js; git add -A; echo S=1 > .env
 ok "git project: saves" '$s "$v" save start >/dev/null'
 ok "git project: ignored files and secrets stay out" '! tar -tzf picky/versions/1.tgz | grep -qE "big.bin|\.env"'

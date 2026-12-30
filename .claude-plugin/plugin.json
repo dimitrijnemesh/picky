@@ -1,7 +1,7 @@
 {
   "name": "picky",
   "version": "1.0.0",
-  "description": "As picky about your app as you are. Builds a small app from one sentence, or works on the one you already have: it asks, looks things up, draws three drafts to choose from, runs a hidden exam, and sends in three AI users who have never seen the code.",
+  "description": "As picky about your app as you are. Builds an app from one sentence, splits a big project between several builders, or works on what you already have. It asks, looks things up, tests with a hidden exam, and sends in AI users and judges with different points of view.",
   "author": {
     "name": "nnmsh_d"
   },

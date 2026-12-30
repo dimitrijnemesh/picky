@@ -31,7 +31,7 @@ Open Claude Code in a terminal and type these two lines, one after the other:
 /plugin install picky@picky
 ```
 
-It's free. It comes from this repository and not from an official store, so look through the files first. There are about thirty, all short.
+It's free. It comes from this repository and not from an official store, so look through the files first. There are about forty, all short.
 
 You need Node.js 20 or newer and Google Chrome, because the agents use your app in a real browser ([Playwright MCP](https://github.com/microsoft/playwright-mcp) by Microsoft). Tested on macOS. Linux should work. Windows needs Git Bash, and nobody has tried it yet.
 
@@ -58,6 +58,31 @@ For better-looking drafts, add Anthropic's design skill. The plugin uses it when
 
 With a wish, Claude changes only that and follows the code and the look you already have. Without one, three AI users try your app first, and you choose from a short list of problems with pictures. Run it on your own computer or on a copy with test data. Before anything changes, Claude writes down what works today, and half of the hidden exam checks that it still does. It never commits for you.
 
+### When it's too big for one go
+
+```text
+/picky:project a site where our team tracks bounties, deadlines and who gets what
+```
+
+One builder loses the thread in a big project. Here Claude leads and others work:
+
+1. **Questions and research**, as in a normal run, plus an agent that looks for what could sink the project.
+2. **A plan.** 3 to 8 parts. No file belongs to two parts, and everything the parts share is written down first. Three judges attack the plan before you approve it: the one who pays, the one who will have to maintain it, and an opponent.
+3. **Building in waves.** Up to three builders at once, each with its own part. After every wave a script lists the changed files, so Claude sees if somebody touched what wasn't theirs. Then it joins the parts and shows you what works.
+4. **Testers of every kind:** the hidden exam, rights and data, money, what happens when a service is down, phone and keyboard, a thousand records. Only those that your project needs.
+5. **Judges with different points of view**, then fixes, at most three rounds. Where judges contradict each other, you decide.
+
+It works in an existing project too. It takes hours and many agents, and you can stop after the first wave.
+
+### Judges for anything
+
+```text
+/picky:judge https://my-page.example would a freelancer trust it?
+/picky:judge pitch.md it's for a hackathon jury
+```
+
+Three to five judges look at a page, a text, a design or a plan. Each has a different point of view, for example the one who pays, the one in a hurry, the opponent or the checker, and none of them sees what the others say. Claude checks every remark, throws out what isn't true, and gives you at most seven points. No scores: you choose what to change. The points of view are in [views.md](skills/judge/views.md), and you can write your own.
+
 ### Short version
 
 Put `quick` before the idea:
@@ -82,7 +107,7 @@ Auto mode is the comfortable way to run it: Claude Code reviews each action itse
 
 If a run stops, start the command again in the same folder. It continues where it was.
 
-## What happens
+## What happens in /picky:build
 
 1. **Interview.** Claude asks what it would otherwise guess, and writes down what the app has to do.
 2. **Research.** Three agents look at alternatives, people and facts. You get a verdict, and nothing is built before your yes.
@@ -123,6 +148,7 @@ Copy `skills/build/ai-users.md` to `picky/ai-users.md` in your project and descr
 
 ## Limits
 
+- `/picky:project` and `/picky:judge` are new. The table at the top doesn't cover them.
 - The exam is hidden from an honest agent. It isn't locked away from one that is determined to read it.
 - The tester and the AI users are Claude too, so they can share the builder's blind spots.
 - AI users don't replace real people. In [one study](https://arxiv.org/abs/2605.18302), AI clicked differently from people in 53% of the tasks. That is why the optional round exists.

@@ -40,14 +40,15 @@ case "${1:-}" in
   changed)
     n=$(($(wc -l < "$index" 2>/dev/null || echo 0)))
     [ "$n" -gt 0 ] || { echo "No versions yet. Save one first." >&2; exit 1; }
-    files > "$dir/now.files"
-    LC_ALL=C comm -13 "$dir/$n.files" "$dir/now.files" | sed 's/^/new      /'
-    LC_ALL=C comm -23 "$dir/$n.files" "$dir/now.files" | sed 's/^/deleted  /'
-    LC_ALL=C comm -12 "$dir/$n.files" "$dir/now.files" | while IFS= read -r f; do
-      [ "$f" -ot "$dir/$n.tgz" ] && continue
-      tar -xzOf "$dir/$n.tgz" "$f" | cmp -s - "$f" || printf 'changed  %s\n' "$f"
-    done
-    rm -f "$dir/now.files" ;;
+    # The saved version goes into a temporary folder, so that dates can't fool us.
+    tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+    mkdir "$tmp/old"; tar -xzf "$dir/$n.tgz" -C "$tmp/old"
+    files > "$tmp/now.files"
+    LC_ALL=C comm -13 "$dir/$n.files" "$tmp/now.files" | sed 's/^/new      /'
+    LC_ALL=C comm -23 "$dir/$n.files" "$tmp/now.files" | sed 's/^/deleted  /'
+    LC_ALL=C comm -12 "$dir/$n.files" "$tmp/now.files" | while IFS= read -r f; do
+      cmp -s "$tmp/old/$f" "$f" || printf 'changed  %s\n' "$f"
+    done ;;
   back)
     old=${2:-}
     case $old in ''|*[!0-9]*) echo "Which version? See: versions.sh list" >&2; exit 1 ;; esac
