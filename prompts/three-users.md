@@ -28,7 +28,7 @@ Give it a copy of your site or test data. A real site has buttons that send mail
 
 ## Is it tested?
 
-Yes, on a page that shows how many hryvnias you keep from a crypto bounty. The page had passed its own tests and a hidden exam. It still had one mistake that its owner had asked for: 191 USDC showed 9,129 ₴ and 192 USDC showed 7,185 ₴, because small sums were shown without tax.
+Yes, on a page that shows how many hryvnias you keep from a crypto bounty. The page had passed its own tests and a hidden exam. It still had one mistake that its owner had asked for: 191 USDC showed 9,129 ₴ and 192 USDC showed 7,185 ₴, because small sums were shown without tax. One test in the hidden exam even demanded it, because the exam was written from the owner's words.
 
 It ran twice on that page with Claude Opus 5.6, without the plugin: 7.5 and 7.7 minutes, about $2 each at API prices. Both times all three users named the mistake. Both times they also found a bug that Picky's own run had missed: a rate typed halfway, 4 instead of 47, makes you "keep" −3,187 ₴. The first run used slightly different words. The rest of the list was not the same twice, so a second run can be worth it.
 
