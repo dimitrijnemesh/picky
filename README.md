@@ -1,31 +1,41 @@
-# three-strangers
+# Picky
 
-A Claude Code plugin for building small apps and for improving the ones you already have. A new app starts with one sentence. Claude asks about the rest, researches the idea, and shows you well-known sites from the same field, so you can point at a look you like. Then it draws three versions of the main screen and builds the one you choose. Then agents that know nothing about the project test it. At the end you get a report: what works, what doesn't, and what nobody checked.
+A Claude Code plugin that is as picky about your app as you are.
+
+It builds a small app from one sentence, or works on the one you already have. It asks before it builds and looks up what your answers depend on. It lets you point at real sites you like and choose between three drafts. Then it gets picky: a hidden exam, and three AI users who try the app in a real browser. A newcomer, a sceptic and a careless one. They aren't allowed to read the code. At the end you get a report: what works, what doesn't, and what nobody checked.
+
+![Eight steps of /picky:build. Before it builds: asks, looks up, asks again, draws three. After it builds: own tests, hidden exam, three AI users, your turn.](docs/what-picky-does.jpg)
 
 ## Does it help?
 
-One sentence, "Make a page that shows how many hryvnias I really keep from a crypto bounty", three times, on Claude Opus 5.6. The 30 checks were written before any code. Two AI graders didn't know which page was which.
+One sentence, "Make a page that shows how many hryvnias I really keep from a crypto bounty", five times on Claude Opus 5.6. The 30 checks were written before any code. AI graders read a record of each page and didn't know which was which.
 
-| | Checks passed | Time | Cost at API prices |
+| What Claude got | Checks passed | Time | Cost at API prices |
 |---|---|---|---|
 | Just the sentence | 25 of 30 | 3 min | $0.69 |
-| The sentence and the answers to the plugin's questions | 29 of 30 | 9 min | $1.98 |
-| The plugin | 29 of 30 | 48 min | $8.32 |
+| The sentence and "ask me up to 8 questions first" | 25 of 30 | 5 min | $1.04 |
+| The sentence and [this prompt](prompts/build.md) | 28 of 30 | 10 min | $1.93 |
+| The sentence and the answers to Picky's questions | 29 of 30 | 8 min | $1.98 |
+| Picky | 29 of 30 | 48 min | $8.32 |
 
-On these checks the whole gain came from the questions, and you can have that part without the plugin: ask Claude to ask you first. The rest of the plugin found and fixed six more problems that weren't on the list, in a page that had already passed its own tests. The strangers also named a mistake in the owner's own wishes. The second and third rows also had a browser and Anthropic's design plugin; the first one had neither. This is one task with one run each, so take it as a hint and not as proof.
+So on these checks good answers do the work, and Picky's extra steps add nothing. They add something the checks didn't cover. The hidden exam and the AI users found six more problems in a page that had already passed its own tests, and all three users named a mistake that the owner had asked for. You can have the AI users alone, without the plugin: [here is the prompt](prompts/three-users.md).
+
+This is one task with one run each, so take it as an example and not as proof. The last two rows also had a browser and Anthropic's design plugin. Nine of the 30 checks come from the owner's answers, so the first row started behind. The plugin was called three-strangers when it was measured.
 
 ## Install
 
 Open Claude Code in a terminal and type these two lines, one after the other:
 
 ```text
-/plugin marketplace add dimitrijnemesh/three-strangers
-/plugin install three-strangers@three-strangers
+/plugin marketplace add dimitrijnemesh/picky
+/plugin install picky@picky
 ```
 
 It's free. It comes from this repository and not from an official store, so look through the files first. There are about thirty, all short.
 
-You need Node.js and Google Chrome, because the agents use your app in a real browser ([Playwright MCP](https://github.com/microsoft/playwright-mcp) by Microsoft). Tested on macOS. Linux should work. Windows needs Git Bash, and nobody has tried it yet.
+You need Node.js 20 or newer and Google Chrome, because the agents use your app in a real browser ([Playwright MCP](https://github.com/microsoft/playwright-mcp) by Microsoft). Tested on macOS. Linux should work. Windows needs Git Bash, and nobody has tried it yet.
+
+Its browser tool starts with every session, so switch the plugin off when you don't use it: `/plugin disable picky@picky`.
 
 For better-looking drafts, add Anthropic's design skill. The plugin uses it when it's there:
 
@@ -36,24 +46,24 @@ For better-looking drafts, add Anthropic's design skill. The plugin uses it when
 ## Use
 
 ```text
-/three-strangers:build a page that tells freelancers what is left of a payment after fees and tax
+/picky:build a page that tells freelancers what is left of a payment after fees and tax
 ```
 
 ### In a project you already have
 
 ```text
-/three-strangers:improve let people pay for several months at once
-/three-strangers:improve
+/picky:improve let people pay for several months at once
+/picky:improve
 ```
 
-With a wish, Claude changes only that and follows the code and the look you already have. Without one, three strangers use your app first, and you choose from a short list of problems with pictures. Before anything changes, Claude writes down what works today, and half of the hidden exam checks that it still does. It never commits for you.
+With a wish, Claude changes only that and follows the code and the look you already have. Without one, three AI users try your app first, and you choose from a short list of problems with pictures. Run it on your own computer or on a copy with test data. Before anything changes, Claude writes down what works today, and half of the hidden exam checks that it still does. It never commits for you.
 
 ### Short version
 
 Put `quick` before the idea:
 
 ```text
-/three-strangers:build quick a page that ...
+/picky:build quick a page that ...
 ```
 
 | | Full | Quick |
@@ -63,10 +73,10 @@ Put `quick` before the idea:
 | Looks from real sites | 6 | no |
 | Drafts to choose from | 3 | no |
 | Hidden exam | 10 scenarios | 5 scenarios |
-| Strangers | 3 | 1 |
+| AI users | 3 | 1 |
 | Agents started | 12 or more | 3 or more |
 
-A full run uses far more time and tokens than a single prompt (see the table above). A quick run on a cups-to-grams page took 7 minutes and $1.08 with Claude Sonnet 5.6. For a small change, plain Claude is the better tool.
+A full run uses far more time and tokens than a single prompt (see the table above). Two quick runs on a cups-to-grams page took 7 and 8 minutes and cost $1.08 and $1.43 with Claude Sonnet 5.6. For a small change, plain Claude is the better tool.
 
 Auto mode is the comfortable way to run it: Claude Code reviews each action itself instead of asking you every time. Press Shift+Tab until it says auto, or read [how it works](https://code.claude.com/docs/en/permission-modes) first.
 
@@ -81,7 +91,7 @@ If a run stops, start the command again in the same folder. It continues where i
 5. **Three drafts.** Three agents draw the main screen in the look you pointed at, and check their own drawing in a browser. You choose one, or send them back.
 6. **Build.** One builder, not a team. If it wants to finish while its own tests fail, a script sends it back, at most three times in a row.
 7. **Exam.** A tester who has never seen the app runs the hidden scenarios.
-8. **Three strangers.** A newcomer on a phone, a sceptic, and someone who breaks things. They see only the app. Each gives at most three remarks, with evidence and without scores.
+8. **Three AI users.** A newcomer on a phone, a sceptic, and a careless one who types nonsense. They see only the app. Each gives at most three remarks, with evidence and without scores.
 9. **Fixes.** At most three rounds, and only for problems that can be reproduced.
 10. **Report.** What is proven, what is open, and what nobody checked.
 11. **Your turn.** Say what you would change. Claude changes only that, shows before and after, and keeps every version. If the previous one was better, say so and it's back.
@@ -89,33 +99,33 @@ If a run stops, start the command again in the same folder. It continues where i
 ### Optional: three real people
 
 ```text
-/three-strangers:people
+/picky:people
 ```
 
-This writes a message for you to send to three people, and shows the same version of the app to three new AI strangers. Paste the answers, and you get fixes and a comparison: what only AI found, what only people found, and what both found. The plugin never contacts anyone itself.
+This writes a message for you to send to three people, and shows the same version of the app to three new AI users. Paste the answers, and you get fixes and a comparison: what only AI found, what only people found, and what both found. The plugin never contacts anyone itself.
 
 ## Where the rules come from
 
-The author built a product with Claude Code for 12 weeks and typed almost 1,200 messages. Read back, they were the same 12 corrections over and over: the picture is cut off, it changed what nobody asked for, bring the previous version back. This plugin is those corrections, turned into steps and checks. The ones about looks are in [eye.md](skills/build/eye.md).
+The author built a product with Claude Code for 12 weeks and typed almost 1,200 messages. Claude read them and sorted the corrections into 12 groups: the picture is cut off, it changed what nobody asked for, bring the previous version back. Most of them became a step or a check here. The ones about looks are in [eye.md](skills/build/eye.md).
 
 Your list is different. [This prompt](prompts/find-your-rules.md) finds it in your own chat history in a few minutes, and you don't need the plugin for it.
 
-## Your own strangers
+## Your own AI users
 
-Copy `skills/build/strangers.md` to `three-strangers/strangers.md` in your project and describe the people you build for.
+Copy `skills/build/ai-users.md` to `picky/ai-users.md` in your project and describe the people you build for.
 
 ## What it touches
 
-- It writes to your project: the app, and a folder called `three-strangers/` with its notes.
-- As long as the plugin is switched on, Claude Code runs three small scripts from this repository by itself, in every project. One keeps the exam hidden, one packs it, and one reminds the builder to run the tests. Outside a run they find nothing to do and stop at once. They write only to the folder `three-strangers/` and don't use the network. A fourth script runs your project's own tests, and Claude starts it like any other command.
-- The browser starts empty, without your logins.
+- It writes to your project: the app, and a folder called `picky/` with its notes.
+- As long as the plugin is switched on, Claude Code runs three small scripts from this repository by itself, in every project. One keeps the exam hidden, one packs it, and one reminds the builder to run the tests. Outside a run they find nothing to do and stop at once. They write only to the folder `picky/` and don't use the network. A fourth script runs your project's own tests, and Claude starts it like any other command.
+- The browser starts empty, without your logins. The agents may run small scripts of their own in it, and Claude Code doesn't ask you about each one.
 - Claude is told not to publish, push, pay or send anything, and to offer it to you instead.
 
 ## Limits
 
 - The exam is hidden from an honest agent. It isn't locked away from one that is determined to read it.
-- The tester and the strangers are Claude too, so they can share the builder's blind spots.
-- AI strangers don't replace real people. In [one study](https://arxiv.org/abs/2605.18302), AI clicked differently from people in 53% of the tasks. That is why the optional round exists.
+- The tester and the AI users are Claude too, so they can share the builder's blind spots.
+- AI users don't replace real people. In [one study](https://arxiv.org/abs/2605.18302), AI clicked differently from people in 53% of the tasks. That is why the optional round exists.
 
 ## Where the ideas come from
 

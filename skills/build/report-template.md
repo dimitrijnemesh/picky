@@ -5,7 +5,7 @@
 ## Proven in this run
 - Checks: which commands pass.
 - Hidden exam: X of Y at the first try, X of Y now. Requirements without a scenario: which ones, and who checked them.
-- Strangers: who reached the goal, how many remarks, how many were reproduced and fixed.
+- AI users: who reached the goal, how many remarks, how many were reproduced and fixed.
 
 ## Still open
 Known problems that are not fixed, and why.

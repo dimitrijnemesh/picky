@@ -6,8 +6,9 @@
 input=$(cat)
 
 # Nearly every call has nothing to do with the exam. Leave at once.
+# The ending counts too, so that `cat picky/*.sealed` doesn't slip through.
 case $input in
-  *strangers-exam*) ;;
+  *hidden-exam*|*picky*.sealed*) ;;
   *) exit 0 ;;
 esac
 
@@ -26,21 +27,21 @@ agent=$(field agent_type)
 # For file tools only the path counts, not a mention inside the text.
 case $tool in
   Read|Write|Edit)
-    case $(field file_path) in *strangers-exam*) ;; *) exit 0 ;; esac ;;
+    case $(field file_path) in *hidden-exam*) ;; *) exit 0 ;; esac ;;
 esac
 
 case $agent in
-  three-strangers:examiner)
+  picky:examiner)
     [ "$tool" = Write ] && decide allow "The examiner writes the exam."
     decide deny "The exam is sealed. Write it once, then reply." ;;
-  three-strangers:tester)
+  picky:tester)
     if [ "$tool" = Bash ]; then
       case $(field command) in
-        "base64 --decode < three-strangers/strangers-exam.sealed | gunzip")
+        "base64 --decode < picky/hidden-exam.sealed | gunzip")
           decide allow "The tester opens the exam." ;;
       esac
     fi
     exit 0 ;;
 esac
 
-decide deny "The exam is hidden from the builder. Go on without it, and send three-strangers:tester to run it."
+decide deny "The exam is hidden from the builder. Go on without it, and send picky:tester to run it."

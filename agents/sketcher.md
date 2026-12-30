@@ -1,6 +1,6 @@
 ---
 name: sketcher
-description: Draws one HTML draft of an app's main screen in a given direction. Launched by /three-strangers:build.
+description: Draws one HTML draft of an app's main screen in a given direction. Launched by /picky:build.
 model: inherit
 disallowedTools: Bash, PowerShell, Grep, Glob, NotebookEdit, Agent, WebSearch, WebFetch
 skills: frontend-design:frontend-design

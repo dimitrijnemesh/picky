@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Finds well-known sites from the app's topic and photographs them, so the user can point at a look. Launched by /three-strangers:build.
+description: Finds well-known sites from the app's topic and photographs them, so the user can point at a look. Launched by /picky:build.
 model: sonnet
 disallowedTools: Bash, PowerShell, Grep, Glob, Edit, NotebookEdit, Agent
 omitClaudeMd: true

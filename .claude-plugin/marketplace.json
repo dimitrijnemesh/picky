@@ -1,14 +1,14 @@
 {
-  "name": "three-strangers",
-  "description": "One plugin: from a sentence to an app that strangers have checked.",
+  "name": "picky",
+  "description": "Picky: a Claude Code plugin that finds fault with your app before people do.",
   "owner": {
     "name": "nnmsh_d"
   },
   "plugins": [
     {
-      "name": "three-strangers",
+      "name": "picky",
       "source": "./",
-      "description": "Builds a small app from one sentence: an interview, research, three drafts to choose from, a hidden exam the builder never sees, and three strangers who judge only the finished app."
+      "description": "As picky about your app as you are. Builds a small app from one sentence, or works on the one you already have, and sends in three AI users who have never seen the code."
     }
   ]
 }

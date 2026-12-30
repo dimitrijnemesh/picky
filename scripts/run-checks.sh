@@ -1,8 +1,8 @@
 #!/bin/sh
-# Runs every command in three-strangers/checks.txt and records the result.
+# Runs every command in picky/checks.txt and records the result.
 # Run it from the project root.
 
-dir=three-strangers
+dir=picky
 list=$dir/checks.txt
 
 if [ ! -s "$list" ]; then

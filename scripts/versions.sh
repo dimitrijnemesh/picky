@@ -2,20 +2,20 @@
 # Keeps versions of the app, so "the previous one was better" costs one command.
 # Usage, from the project root: versions.sh save "label" | list | back <number>
 set -eu
-dir=three-strangers/versions
+dir=picky/versions
 index=$dir/index.txt
-[ -d three-strangers ] || { echo "No three-strangers folder here. Run this from the project root." >&2; exit 1; }
+[ -d picky ] || { echo "No picky folder here. Run this from the project root." >&2; exit 1; }
 
 # Everything that belongs to the app. Secrets (.env) are never copied and never touched.
 files() {
   # In a git project, git knows what belongs to it: ignored files stay out.
   if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     git -c core.quotepath=off ls-files -co --exclude-standard | while IFS= read -r f; do
-      case $f in three-strangers/*|.env*|*/.env*) ;; *) [ -f "$f" ] && printf './%s\n' "$f" ;; esac
+      case $f in picky/*|.env*|*/.env*) ;; *) [ -f "$f" ] && printf './%s\n' "$f" ;; esac
     done | LC_ALL=C sort -u
     return
   fi
-  find . \( -name node_modules -o -name .git -o -name .venv -o -name __pycache__ -o -name .next -o -path ./three-strangers \) -prune \
+  find . \( -name node_modules -o -name .git -o -name .venv -o -name __pycache__ -o -name .next -o -path ./picky \) -prune \
     -o -type f ! -name '.env*' ! -name .DS_Store -print | LC_ALL=C sort
 }
 

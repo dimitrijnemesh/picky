@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Answers one research question with sources. Launched by /three-strangers:build.
+description: Answers one research question with sources. Launched by /picky:build.
 model: sonnet
 tools: WebSearch, WebFetch, Read
 maxTurns: 30

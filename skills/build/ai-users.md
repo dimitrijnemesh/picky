@@ -1,6 +1,6 @@
-# The three strangers
+# The three AI users
 
-Each brief is a different task, not a different job title. Replace `<goal>` with the one thing the app is for, in a visitor's words. To use your own strangers, copy this file to `three-strangers/strangers.md` in your project and edit it.
+Each brief is a different task, not a different job title. Replace `<goal>` with the one thing the app is for, in a visitor's words. To use your own AI users, copy this file to `picky/ai-users.md` in your project and edit it.
 
 ## 1. The newcomer
 You have never heard of this app. A friend sent you the link. You are on a phone (375 × 812), and you have about a minute. You want: `<goal>`. You skim, and you skip long text. You press what looks like the next step. When something is unclear, you don't work it out: you notice that you want to leave.
