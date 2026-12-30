@@ -5,7 +5,7 @@ This is the part of Picky that finds what tests can't. It works on any page that
 Claude Code needs a browser it can control. If it doesn't have one yet, type this in a terminal, once:
 
 ```text
-claude mcp add playwright npx @playwright/mcp@latest
+claude mcp add --scope user playwright npx @playwright/mcp@latest
 ```
 
 Then open Claude Code in an empty folder, fill in the first two lines and paste:
@@ -23,6 +23,8 @@ Ask each one: did you get what you came for, and what made you stop, doubt or gu
 
 Then repeat every problem yourself. Show me at most 7, the worst first: what you did, what you saw, what a person would think. Change nothing yet.
 ```
+
+No page at hand? Use the [demo](https://dimitrijnemesh.github.io/picky/demo/), the page from the test below with its mistake left in. People open it to see how many hryvnias they keep from a crypto bounty.
 
 Give it a copy of your site or test data. A real site has buttons that send mail or take money, and "nothing real" is an instruction, not a lock.
 

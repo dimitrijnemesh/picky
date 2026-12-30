@@ -18,9 +18,9 @@ One sentence, "Make a page that shows how many hryvnias I really keep from a cry
 | The sentence and the answers to Picky's questions | 29 of 30 | 8 min | $1.98 |
 | Picky | 29 of 30 | 48 min | $8.32 |
 
-So on these checks good answers do the work, and Picky's extra steps add nothing. They add something the checks didn't cover. The hidden exam and the AI users found six more problems in a page that had already passed its own tests, and all three users named a mistake that the owner had asked for. You can have the AI users alone, without the plugin: [here is the prompt](prompts/three-users.md).
+So on these checks good answers do the work, and Picky's extra steps add nothing. They add something the checks didn't cover. The hidden exam and the AI users found six more problems in a page that had already passed its own tests, and all three users named a mistake that the owner had asked for. You can have the AI users alone, without the plugin: [here is the prompt](prompts/three-users.md). The page itself is [here](https://dimitrijnemesh.github.io/picky/demo/), with the mistake left in.
 
-This is one task with one run each, so take it as an example and not as proof. The last two rows also had a browser and Anthropic's design plugin. Nine of the 30 checks come from the owner's answers, so the first row started behind. The plugin was called three-strangers when it was measured.
+This is one task with one run each, so take it as an example and not as proof. The last two rows also had a browser and Anthropic's design plugin. Nine of the 30 checks come from the owner's answers, so the first row started behind. The agent that wrote the checks had seen some notes from Picky's research. Two earlier versions of the plugin did the same task while it was being built, and the table shows only the finished one. It was called three-strangers when it was measured. No real person has tried the page yet.
 
 ## Install
 

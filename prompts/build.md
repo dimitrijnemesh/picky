@@ -14,6 +14,6 @@ After you build it, use it like three different people: a newcomer on a phone, a
 
 Once, on the task from the [README](../README.md): 28 of 30 checks, against 25 for the same sentence alone and 25 for the sentence with "ask me up to 8 questions first". It took 10 minutes and $1.93 on Claude Opus 5.6. It was written after the results of the other versions were known, so its score may be a little flattering. The tested text said "three strangers" where it now says "three different people". Nothing else has changed.
 
-What makes the difference is the second round of questions. Claude looks up the rules, finds one that goes against a wish, and comes back with both.
+How it differs from "ask me questions first": Claude looks up the rules between two rounds of questions, finds one that goes against a wish, and comes back with both before it builds. One run can't show which part of the prompt helped. Two of the three extra points were a dated rate and named sources, and the prompt asks for those directly.
 
 Its weak spot is the last part. Claude plays the three people itself, and it doesn't notice everything it built. Finish with [three separate AI users](three-users.md).
