@@ -14,6 +14,8 @@ Show me the list, at most 12 rules, the most frequent first. Change nothing yet.
 
 On the author's history (12 weeks, almost 1,200 messages) it took less than two minutes and gave 12 groups. A second run gave 11: the grouping changes a little, the complaints don't.
 
+Claude Code also has a command of its own, `/insights`. It writes a broader report about your sessions: which projects you work in, where things go wrong, which features to try. This prompt keeps only what you repeated on at least 3 days, in your own words, with one rule for each that Claude can check.
+
 Claude Code keeps chats from the terminal for 30 days unless you change `cleanupPeriodDays`, so you may see one month and not twelve weeks.
 
 Old chats can hold passwords and keys. The prompt throws such messages away before anything is shown. On an invented history with six planted secrets, among them a wallet phrase and a private key, two runs let none of them through. No filter catches everything, so if one still turns up, change it.

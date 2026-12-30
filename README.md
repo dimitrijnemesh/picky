@@ -8,7 +8,7 @@ It builds a small app from one sentence, or works on the one you already have. I
 
 ## Does it help?
 
-One sentence, "Make a page that shows how many hryvnias I really keep from a crypto bounty", five times on Claude Opus 5.6. The 30 checks were written before any code. AI graders read a record of each page and didn't know which was which.
+One sentence, "Make a page that shows how many hryvnias I really keep from a crypto bounty", five times on Claude Opus 5.6. The [30 checks](docs/checks.md) were written before any code. AI graders read a record of each page and didn't know which was which.
 
 | What Claude got | Checks passed | Time | Cost at API prices |
 |---|---|---|---|
